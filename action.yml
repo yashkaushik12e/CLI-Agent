@@ -1,4 +1,4 @@
-name: "CLI Agent"
+name: "AI Code Reviewer"
 description: "Context-aware AI code review with cross-file awareness, powered by an LLM. Posts a summary comment on pull requests."
 author: "Yash Kaushik"
 
@@ -7,9 +7,9 @@ inputs:
     description: "OpenRouter API key (set as a repo secret). Get one free at https://openrouter.ai"
     required: true
   openrouter-model:
-    description: "OpenRouter model ID to use, must support free tier if you want $0 cost. See https://openrouter.ai/models"
+    description: "OpenRouter model ID. Defaults to OpenRouter's free auto-router, which picks a currently-available free model for you (survives individual free-tier models being delisted). Override with a specific :free model ID from https://openrouter.ai/models if you want a fixed model instead."
     required: false
-    default: "openai/gpt-oss-120b:free"
+    default: "openrouter/free"
   github-token:
     description: "Token used to post the PR comment. Usually just the GITHUB_TOKEN secret passed through from the calling workflow."
     required: true

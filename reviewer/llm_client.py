@@ -25,7 +25,7 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(dotenv_path=_PROJECT_ROOT / ".env")
 
 _API_KEY = os.environ.get("OPENROUTER_API_KEY")
-_MODEL = os.environ.get("OPENROUTER_MODEL", "openai/gpt-oss-120b:free")
+_MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
 
 _OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
