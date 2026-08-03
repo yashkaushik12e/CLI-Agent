@@ -1,6 +1,6 @@
-name: "AI Code Reviewer"
+name: "CLI Agent"
 description: "Context-aware AI code review with cross-file awareness, powered by an LLM. Posts a summary comment on pull requests."
-author: "your-name-here"
+author: "Yash Kaushik"
 
 inputs:
   openrouter-api-key:
@@ -11,7 +11,7 @@ inputs:
     required: false
     default: "openai/gpt-oss-120b:free"
   github-token:
-    description: "Token used to post the PR comment. Usually just ${{ secrets.GITHUB_TOKEN }}"
+    description: "Token used to post the PR comment. Usually just the GITHUB_TOKEN secret passed through from the calling workflow."
     required: true
 
 runs:
