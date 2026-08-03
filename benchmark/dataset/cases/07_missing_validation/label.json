@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 2, "bug_type": "missing-input-validation", "description": "Type check removed; non-integer input now raises an unhandled TypeError instead of returning False."}

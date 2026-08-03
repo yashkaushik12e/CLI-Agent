@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 5, "bug_type": "swallowed-exception", "description": "Broad except clause silently swallows all errors including real failures."}

@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 1, "bug_type": "mutable-default-argument", "description": "Mutable list used as default argument, causing state to leak across calls."}

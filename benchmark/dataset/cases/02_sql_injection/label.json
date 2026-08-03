@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 2, "bug_type": "sql-injection", "description": "Parameterized query replaced with string concatenation, enabling SQL injection."}

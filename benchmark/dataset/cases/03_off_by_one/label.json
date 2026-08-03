@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 3, "bug_type": "off-by-one", "description": "Loop range extended by one, causing an IndexError on the last iteration."}

@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 2, "bug_type": "auth-bypass", "description": "Comparison operator inverted, allowing non-owners to bypass the permission check."}

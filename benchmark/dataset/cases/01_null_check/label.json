@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 5, "bug_type": "null-check-removed", "description": "Condition changed to always-true, so delete runs regardless of user_id validity."}
