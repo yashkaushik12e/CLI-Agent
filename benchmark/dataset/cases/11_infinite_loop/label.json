@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 3, "bug_type": "infinite-loop", "description": "Loop variable n is never decremented, causing an infinite loop since the while condition never becomes false."}

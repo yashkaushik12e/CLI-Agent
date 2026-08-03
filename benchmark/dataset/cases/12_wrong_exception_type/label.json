@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 4, "bug_type": "wrong-exception-type", "description": "Catches ValueError instead of KeyError, so the actual exception raised by a missing dict key is not caught and propagates unhandled."}

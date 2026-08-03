@@ -1,0 +1,1 @@
+{"has_bug": false, "bug_line": null, "bug_type": null, "description": "Extracted a helper function for the repeated strip/title logic, identical behavior."}

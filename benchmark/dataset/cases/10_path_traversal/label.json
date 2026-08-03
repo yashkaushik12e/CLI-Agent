@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 6, "bug_type": "path-traversal", "description": "Filename joined into path without sanitization (os.path.basename removed), allowing directory traversal via '../' sequences."}

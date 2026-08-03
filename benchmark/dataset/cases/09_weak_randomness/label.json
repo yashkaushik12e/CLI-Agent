@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 4, "bug_type": "weak-randomness", "description": "Cryptographically weak random.random() used for a security-sensitive reset token instead of secrets module."}

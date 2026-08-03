@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 2, "bug_type": "hardcoded-credential", "description": "Password hardcoded as a literal string instead of read from environment/secrets, exposing a credential in source code."}

@@ -1,0 +1,1 @@
+{"has_bug": true, "bug_line": 4, "bug_type": "shallow-copy-bug", "description": "copy.copy (shallow) used instead of copy.deepcopy, so nested mutable objects are still shared between the original and the clone."}
