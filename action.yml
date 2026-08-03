@@ -1,0 +1,43 @@
+name: "AI Code Reviewer"
+description: "Context-aware AI code review with cross-file awareness, powered by an LLM. Posts a summary comment on pull requests."
+author: "your-name-here"
+
+inputs:
+  openrouter-api-key:
+    description: "OpenRouter API key (set as a repo secret). Get one free at https://openrouter.ai"
+    required: true
+  openrouter-model:
+    description: "OpenRouter model ID to use, must support free tier if you want $0 cost. See https://openrouter.ai/models"
+    required: false
+    default: "openai/gpt-oss-120b:free"
+  github-token:
+    description: "Token used to post the PR comment. Usually just ${{ secrets.GITHUB_TOKEN }}"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        pip install -r "${{ github.action_path }}/requirements.txt" --quiet
+
+    - name: Fetch base branch for diffing
+      shell: bash
+      run: |
+        git fetch origin "${{ github.base_ref }}" --depth=1
+
+    - name: Run AI code review
+      shell: bash
+      env:
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
+        OPENROUTER_MODEL: ${{ inputs.openrouter-model }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        GITHUB_BASE_REF: ${{ github.base_ref }}
+      run: |
+        python "${{ github.action_path }}/github_action/post_review.py"
