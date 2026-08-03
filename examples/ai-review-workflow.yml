@@ -1,0 +1,33 @@
+# Copy this file into .github/workflows/ai-review.yml in YOUR repo
+# to get automatic AI code review comments on every pull request.
+#
+# Setup:
+#   1. Get a free API key at https://openrouter.ai (Keys -> Create Key)
+#   2. In your repo: Settings -> Secrets and variables -> Actions ->
+#      New repository secret -> name it OPENROUTER_API_KEY
+#   3. Commit this file to .github/workflows/ai-review.yml
+
+name: AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history needed to diff against the base branch
+
+      - name: Run AI Code Reviewer
+        uses: your-username/ai-code-reviewer@main  # replace with your actual repo path once published
+        with:
+          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
